@@ -72,7 +72,12 @@ pipeline {
                         usernameVariable: 'AWS_ACCESS_KEY_ID',
                         passwordVariable: 'AWS_SECRET_ACCESS_KEY'
                     )
-                ]) 
+                ]) {
+                    sh 'aws sts get-caller-identity --region ap-southeast-2'
+                }
+            }
+        }
+
         stage('Push Docker Image to AWS ECR') {
             steps {
                 withCredentials([
@@ -106,12 +111,6 @@ pipeline {
 
                         echo "Successfully pushed: $IMAGE_URI"
                     '''
-                }
-            }
-        }
-
-                {
-                    sh 'aws sts get-caller-identity --region ap-southeast-2'
                 }
             }
         }
