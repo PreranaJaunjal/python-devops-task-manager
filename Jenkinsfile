@@ -46,7 +46,19 @@ pipeline {
                 usernameVariable: 'DOCKERHUB_USER',
                 passwordVariable: 'DOCKERHUB_TOKEN'
             )
+        ]) stage('Verify AWS Credentials') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'aws-ecr-credentials',
+                usernameVariable: 'AWS_ACCESS_KEY_ID',
+                passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+            )
         ]) {
+            sh 'aws sts get-caller-identity --region ap-southeast-2'
+        }
+    }
+}{
             sh '''
                 echo "$DOCKERHUB_TOKEN" | docker login \
                     --username "$DOCKERHUB_USER" \
